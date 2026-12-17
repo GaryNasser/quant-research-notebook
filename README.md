@@ -6,12 +6,11 @@
 [![pandas](https://img.shields.io/badge/pandas-1.5-150458?logo=pandas&logoColor=white)](https://pandas.pydata.org/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
-This repository is dedicated to quantitative finance research. It contains exploratory studies, backtesting experiments, strategy prototypes, and data analysis notebooks covering various quantitative trading ideas. The primary goal is to share knowledge, foster learning, and document research findings in a reproducible way. Some of the backtests in this repository use [modern backtrader](https://github.com/GaryNasser/modern_backtrader), a backtesting engine developed by the author.
+This repository is dedicated to quantitative finance research. It contains exploratory studies, backtesting experiments, strategy prototypes, and data analysis notebooks covering various quantitative trading ideas. The primary goal is to share knowledge, foster learning, and document research findings in a reproducible way.
 
 ## Roadmap
 
 - [x] AlphaNet factor mining research
-- [x] GARCH-AR market-regime classification & long/short CTA strategy
 - [ ] **Next:** Build an index-enhancement model using Level2 market data
 - [ ] **Next:** Listed-company equity incentive events research
 
