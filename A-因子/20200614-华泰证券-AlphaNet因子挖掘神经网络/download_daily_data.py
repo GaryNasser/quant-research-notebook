@@ -12,8 +12,7 @@ warnings.filterwarnings(
     message="invalid value encountered in (greater_equal|less_equal)",
 )
 
-ROOT_DIR = Path(__file__).resolve().parents[2]
-sys.path.insert(0, str(ROOT_DIR))
+sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 
 from utils import DATA_DIR, get_pro_api, get_stock_pool_flags, get_trade_calender
 
