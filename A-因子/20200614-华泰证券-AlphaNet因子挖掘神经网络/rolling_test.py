@@ -79,7 +79,7 @@ def build_prediction_slice(raw_df, calendar, cross_indices, window_size, future_
         sample_step=future_size,
         filter_pool=True,
     )
-    codes = raw_slice['stock_code'].unique()
+    codes = np.sort(raw_slice['stock_code'].unique())
     return X_ts, y_ts, codes
 
 
@@ -254,6 +254,9 @@ def layer_test(predictions, cross_dates, trade_dates, cross_indices, raw_df, arg
         for date in cross_dates:
             codes, pred = predictions[seed][date]
             positions = close_cols.get_indexer(codes)
+            if (positions < 0).any():
+                missing = codes[positions < 0]
+                raise ValueError(f'{date}: {missing[:5].tolist()} not in price matrix')
             order = np.argsort(-pred, kind='stable')
             for g, idx in enumerate(np.array_split(order, GROUPS)):
                 groups_by_group[g].append(positions[idx])

@@ -44,7 +44,7 @@ def process_raw_data(data_df: pd.DataFrame, calender_df, window_size=WINDOW_SIZE
         for col in ['is_st', 'is_limit_up', 'is_limit_down']:
             full_df[col] = full_df[col].eq(True)
 
-    full_df[FEATURE_COLS] = full_df[FEATURE_COLS].ffill()
+    full_df[FEATURE_COLS] = full_df.groupby('stock_code')[FEATURE_COLS].ffill()
 
     total = window_size + future_size
     close_idx = FEATURE_COLS.index('close')
@@ -68,7 +68,7 @@ def process_raw_data(data_df: pd.DataFrame, calender_df, window_size=WINDOW_SIZE
                 | single_stock_df['is_limit_down'].to_numpy(dtype=bool)
             )
             suspended = single_stock_df['is_suspended'].to_numpy(dtype=bool)
-            tradable = ~is_st[cross_idx] & ~limited[next_idx] & ~suspended[next_idx]
+            tradable = ~(is_st | limited | suspended)[cross_idx] & ~suspended[next_idx]
             y = np.where(tradable, y, np.nan)
         X_lst.append(windows[..., :window_size])
         y_lst.append(y)
