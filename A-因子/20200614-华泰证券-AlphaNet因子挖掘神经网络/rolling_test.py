@@ -79,7 +79,7 @@ def build_prediction_slice(raw_df, calendar, cross_indices, window_size, future_
         sample_step=future_size,
         filter_pool=True,
     )
-    codes = raw_slice['stock_code'].unique()
+    codes = np.sort(raw_slice['stock_code'].unique())
     return X_ts, y_ts, codes
 
 
